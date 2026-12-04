@@ -24,6 +24,9 @@ fun String.colorByFeatures(): String {
 
 // Цвета выбираются по очереди из списка через счётчик
 fun cycleColors(colors: List<String>): (String) -> String {
+    if (colors.isEmpty()) {
+        return { word -> word }
+    }
     var counter = 0
     return { word ->
         val color = colors[counter]
@@ -35,6 +38,12 @@ fun cycleColors(colors: List<String>): (String) -> String {
 // Цвета выбираются по очереди, а счётчиком управляет функция в изменяемой переменной:
 // сначала инкремент, на краю списка - декремент, на нуле - снова инкремент
 fun bouncingColors(colors: List<String>): (String) -> String {
+    if (colors.isEmpty()) {
+        return { word -> word }
+    }
+    if (colors.size == 1) {
+        return { word -> word.colorize(colors[0]) }
+    }
     var counter = 0
     var counterStep: (Int) -> Int = { it + 1 }
     return { word ->
